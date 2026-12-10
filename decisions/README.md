@@ -26,6 +26,8 @@ source.
 | [DEC-mvp-stack](DEC-mvp-stack.md) | MVP backend and apps use Node + TypeScript | design analysis (stack) |
 | [DEC-verifier-selection](DEC-verifier-selection.md) | Buyer selects verifiers; first responder claims | ADR-003, 004, 017, 063, 073, 135, 139, 141 |
 | [DEC-deferred-buyer-identity](DEC-deferred-buyer-identity.md) | Guest drafting; identity captured at request step | design analysis; ADR-063 |
+| [DEC-dev-toolchain](DEC-dev-toolchain.md) | Node 22 + Fastify API, Vite/React PWAs, Vitest | design analysis (toolchain) |
+| [DEC-mvp-session-auth](DEC-mvp-session-auth.md) | Opaque bearer sessions; buyers at commit, verifiers via setup codes | ADR-031, 032; design analysis (MVP identity) |
 
 ## How decisions are used
 

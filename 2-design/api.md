@@ -25,7 +25,44 @@ backend tickets precise ("given payload → this response / this transition").
 | `400 INVALID_STATE_TRANSITION` | The command is not valid for the request's current state (ADR-136) |
 | `409 ALREADY_ASSIGNED` / `409 CONFLICT` | Concurrent claim lost or optimistic-concurrency version conflict (ADR-138/139) |
 | `404 NOT_FOUND` | Unknown resource |
+| `401 UNAUTHENTICATED` | Missing, invalid, expired or revoked session token |
+| `403 FORBIDDEN` | Authenticated, but the caller's role may not use this endpoint |
 | `422 VALIDATION_FAILED` | Malformed/insufficient payload (e.g. >3 verifiers) |
+
+A resource that exists but belongs to another participant is answered with `404 NOT_FOUND`,
+never `403`, so its existence is not disclosed.
+
+## Authentication & sessions (MVP)
+
+Per [DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md): opaque bearer tokens
+(`Authorization: Bearer dts_…`, 90-day lifetime, stored only as SHA-256 hashes). The phone
+number is contact data, never a credential. SMS/OTP verification is deferred to the security epic.
+
+| Actor | How a session is obtained |
+|-------|---------------------------|
+| Buyer | Returned by the first committing `POST /requests` (no token sent) |
+| Verifier | Platform operator creates the verifier and a one-time setup code; the verifier redeems it with `POST /sessions` |
+| Any user (recovery) | Operator issues a new setup code; redeeming it revokes the user's older sessions |
+
+Every endpoint below states its **Auth** rule. The API resolves the token to an actor
+`{ user_id, role, buyer_id | verifier_id }` before the handler runs.
+
+### `POST /sessions` — redeem a setup code
+**Auth**: none. Rate-limited: 5 failed attempts per IP per 15 minutes.
+Body: `{ "setup_code": "K7QX-M2PA" }` (hyphen and case ignored).
+Response `201`: `{ "session_token": "dts_…", "user_id", "role": "verifier" | "buyer", "expires_at" }`.
+Unknown, expired or already-redeemed code → `401 UNAUTHENTICATED`.
+
+### `DELETE /sessions/current` — sign out
+**Auth**: any session. Revokes the calling session. Response `204`.
+
+### `GET /me` — who am I
+**Auth**: any session. Response `200`: `{ "user_id", "role", "buyer_id?", "verifier_id?", "name?", "availability_status?" }`.
+
+### Operator script (not an HTTP endpoint)
+`npm run admin:create-verifier -- --name "…" --phone "+237…"` creates USER + VERIFIER and
+prints a setup code; `npm run admin:issue-setup-code -- --user <user_id>` issues a recovery
+code. No HTTP endpoint lets anyone register as a verifier.
 
 ## Draft vs commit (identity boundary)
 
@@ -39,6 +76,9 @@ backend tickets precise ("given payload → this response / this transition").
 ### `POST /requests` — create a committed verification request
 Captures identity at commit, persists product detail + structured requirements, moves the
 request to `REQUIREMENTS_SET`.
+
+**Auth**: none (creates a new buyer from `contact`) **or** a buyer session (attributes the
+request to that buyer; `contact` optional). Verifier session → `403 FORBIDDEN`.
 
 Body:
 ```json
@@ -60,19 +100,21 @@ Body:
   ]
 }
 ```
-Response `201`: `{ "request_id", "state": "REQUIREMENTS_SET", "assigned_verifier": null }`.
+Response `201`: `{ "request_id", "state": "REQUIREMENTS_SET", "assigned_verifier": null, "session_token?" }`
+— `session_token` is present only when this call created the buyer; an idempotent replay
+returns the same body.
 Traces: [REQ-F-create-verification-request/AC-request-product-detail](../1-spec/requirements/REQ-F-create-verification-request.md),
 [REQ-F-requirements-first-class/AC-req-structured](../1-spec/requirements/REQ-F-requirements-first-class.md),
 [DEC-deferred-buyer-identity](../decisions/DEC-deferred-buyer-identity.md).
 
 ### `GET /requests` — list my requests
-Scoped to the committed buyer's `buyer_id`. Each row: `request_id`, `state`, `assigned_verifier`,
+**Auth**: buyer. Scoped to the authenticated buyer's `buyer_id`. Each row: `request_id`, `state`, `assigned_verifier`,
 and `inspection_status` — the last is **Epic 2 data** and is returned as `null`/`"-"` until an
 inspection exists (ownership split, G8).
 Traces: [REQ-F-create-verification-request/AC-request-list](../1-spec/requirements/REQ-F-create-verification-request.md).
 
 ### `GET /verifiers?availability=AVAILABLE` — discover selectable verifiers
-Returns verifiers whose `availability_status = AVAILABLE` only. Payload is identity + availability
+**Auth**: buyer. Returns verifiers whose `availability_status = AVAILABLE` only. Payload is identity + availability
 **only** — no rating/ranking in the MVP
 ([DEC-verifier-selection](../decisions/DEC-verifier-selection.md)).
 
@@ -82,7 +124,7 @@ Response:
 ```
 
 ### `POST /requests/{request_id}/offers` — shortlist and send offers
-Buyer chooses up to **3** `verifier_id`s from the available pool. The system creates `OFFER`
+**Auth**: buyer who owns the request (otherwise `404`). Buyer chooses up to **3** `verifier_id`s from the available pool. The system creates `OFFER`
 records and the request moves to `VERIFIER_OFFERING`. More than 3 → `422`.
 
 Body: `{ "verifier_ids": ["v1","v2","v3"] }`
@@ -90,8 +132,13 @@ Response `201`: `{ "offer_ids": [...], "state": "VERIFIER_OFFERING" }`.
 Traces: [DEC-verifier-selection](../decisions/DEC-verifier-selection.md),
 [REQ-F-create-verification-request/AC-request-assign-verifier](../1-spec/requirements/REQ-F-create-verification-request.md).
 
+### `GET /offers?status=PENDING` — my offer inbox
+**Auth**: verifier. Returns only offers addressed to the authenticated verifier:
+`{ "offers": [ { "offer_id", "request_id", "status", "created_at", "expires_at", "product": { "description", "location" }, "requirements_count" } ] }`.
+Lapsed offers are reported as `EXPIRED`.
+
 ### `POST /offers/{offer_id}/claim` — first responder claims the job
-Atomic, idempotent, optimistic-concurrency write ([DEC-idempotency](../decisions/DEC-idempotency.md),
+**Auth**: the verifier the offer is addressed to (otherwise `404`). Atomic, idempotent, optimistic-concurrency write ([DEC-idempotency](../decisions/DEC-idempotency.md),
 [DEC-state-transition-validation](../decisions/DEC-state-transition-validation.md)):
 `UPDATE offers SET status='CLAIMED' ... WHERE offer_id=? AND status='PENDING' AND version=?`.
 On success: verifier → `BUSY`, request → `ASSIGNED`; other offers → `DECLINED`; response `200
@@ -121,4 +168,4 @@ Traces: [REQ-F-create-verification-request/AC-request-assign-verifier](../1-spec
 ## Out of scope for this document
 
 Payments, disputes, in-app buyer–verifier messaging ([DEC-buyer-verifier-communication](../decisions/DEC-buyer-verifier-communication.md)
-— deferred), evidence upload/download (Epic 2), full authentication (Epic 4 / REQ-SEC).
+— deferred), evidence upload/download (Epic 2), full authentication and SMS/OTP phone verification (security epic / REQ-SEC; MVP sessions per DEC-mvp-session-auth).
