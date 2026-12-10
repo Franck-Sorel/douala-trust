@@ -64,7 +64,7 @@
 | ID | Task | Priority | Status | Req | Dependencies | Updated | Notes |
 |----|------|----------|--------|-----|--------------|---------|-------|
 | TASK-buyer-app-scaffold | Scaffold the buyer TypeScript PWA shell with API client and health indicator | P0 | Done | - | TASK-api-scaffold | 2026-12-10 |  |
-| TASK-buyer-app-request-draft | Build the guest draft form for product and structured requirements | P1 | Todo | [REQ-F-requirements-first-class](../1-spec/requirements/REQ-F-requirements-first-class.md) | TASK-buyer-app-scaffold | 2026-12-10 |  |
+| TASK-buyer-app-request-draft | Build the guest draft form for product and structured requirements | P1 | Done | [REQ-F-requirements-first-class](../1-spec/requirements/REQ-F-requirements-first-class.md) | TASK-buyer-app-scaffold | 2026-12-10 |  |
 | TASK-buyer-app-commit-request | Build request commit with contact identity | P1 | Todo | [REQ-F-create-verification-request](../1-spec/requirements/REQ-F-create-verification-request.md) | TASK-buyer-app-request-draft, TASK-api-create-request | 2026-12-10 |  |
 | TASK-buyer-app-request-list | Build the My requests screen | P1 | Todo | [REQ-F-create-verification-request](../1-spec/requirements/REQ-F-create-verification-request.md) | TASK-api-list-requests | 2026-12-10 |  |
 | TASK-buyer-app-shortlist-verifiers | Build verifier shortlist and send offers | P1 | Todo | [REQ-F-create-verification-request](../1-spec/requirements/REQ-F-create-verification-request.md) | TASK-api-send-offers | 2026-12-10 |  |

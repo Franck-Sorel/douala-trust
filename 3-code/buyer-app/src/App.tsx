@@ -1,7 +1,17 @@
 import type { ApiClient } from './api/client';
+import { DraftForm } from './components/draft/DraftForm';
 import { HealthIndicator } from './components/HealthIndicator';
+import { browserDraftStorage, type DraftStorage } from './draft/storage';
 
-export function App({ client }: { client: ApiClient }) {
+const defaultDraftStorage = browserDraftStorage();
+
+export function App({
+  client,
+  draftStorage = defaultDraftStorage,
+}: {
+  client: ApiClient;
+  draftStorage?: DraftStorage;
+}) {
   return (
     <div className="app">
       <header className="app__header">
@@ -10,9 +20,10 @@ export function App({ client }: { client: ApiClient }) {
           Have an independent verifier in Douala inspect a product for you, and review the evidence
           before you decide.
         </p>
+        <HealthIndicator client={client} />
       </header>
       <main className="app__main">
-        <HealthIndicator client={client} />
+        <DraftForm storage={draftStorage} />
       </main>
     </div>
   );

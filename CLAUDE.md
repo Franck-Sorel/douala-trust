@@ -45,7 +45,7 @@ requirement/user-story/status approvals pending user confirmation)
 
 **Implementation plan**: created 2026-12-10 — 5 phases, 45 tasks
 
-**Task progress**: 5/45 tasks done — currently in Phase 1 (Scaffolding & Running Skeleton)
+**Task progress**: 6/45 tasks done — currently in Phase 1 (Scaffolding & Running Skeleton)
 
 ---
 

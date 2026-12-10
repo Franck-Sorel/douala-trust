@@ -100,6 +100,10 @@ Body:
   ]
 }
 ```
+Field values: `required_evidence` is a non-empty array of `"photo" | "video" | "observation"`
+(the EVIDENCE types in data-model.md); `priority` is `"high" | "medium" | "low"`; every
+requirement needs non-empty `description`, `expected_result` and `test_method`; at least one
+requirement per request.
 Response `201`: `{ "request_id", "state": "REQUIREMENTS_SET", "assigned_verifier": null, "session_token?" }`
 — `session_token` is present only when this call created the buyer; an idempotent replay
 returns the same body.

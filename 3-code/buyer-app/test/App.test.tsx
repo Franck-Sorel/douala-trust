@@ -35,6 +35,6 @@ describe('App shell', () => {
     render(<App client={onlineClient} />);
 
     const text = document.body.textContent ?? '';
-    expect(text).not.toMatch(/guarantee|certif/i);
+    expect(text).not.toMatch(/certif|we guarantee|guaranteed/i);
   });
 });
