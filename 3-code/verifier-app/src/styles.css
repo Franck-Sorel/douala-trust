@@ -1,0 +1,62 @@
+/* Mobile-first: base styles target small Android screens; larger screens only widen the column. */
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 16px;
+  color: #1f2933;
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  padding: 1rem;
+}
+
+.app__header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  color: #1d4ed8;
+}
+
+.app__tagline {
+  margin: 0 0 1.25rem;
+  color: #52606d;
+}
+
+.health {
+  display: inline-block;
+  min-height: 2.75rem; /* comfortable touch target */
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  background: #e4e7eb;
+}
+
+.health--online {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.health--offline {
+  background: #fde2e1;
+  color: #8a1c1c;
+}
+
+@media (min-width: 40rem) {
+  .app {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+}
