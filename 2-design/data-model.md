@@ -24,13 +24,27 @@ erDiagram
   USER ||--o| VERIFIER : "is one"
   VERIFIER ||--o{ OFFER : receives
   VERIFICATION_REQUEST ||--o{ OFFER : "shortlists"
+  USER ||--o{ SESSION : "signs in with"
+  USER ||--o{ SETUP_CODE : "is issued"
 ```
 
 ## Entities
 
 ### USER
-- `id`, `role` (buyer | verifier | platform), `phone`, `kyc_status` (for verifiers,
-  ADR-032/041), `capabilities[]` (verifier only, ADR-027)
+- `id`, `role` (buyer | verifier | platform), `phone`, `name?`, `kyc_status` (for verifiers,
+  ADR-032/041), `capabilities[]` (verifier only, ADR-027), `created_at`
+- `phone` is contact data, **not** a credential and not unique: a commit without a session
+  always creates a new buyer ([DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md)).
+
+### SESSION
+- `id`, `user_id` → USER, `token_hash` (SHA-256 of the bearer token, unique), `created_at`,
+  `expires_at` (created + 90 days), `revoked_at?`
+- Plaintext tokens are never stored ([DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md)).
+
+### SETUP_CODE
+- `id`, `user_id` → USER, `code_hash` (SHA-256 of the normalized code, unique), `created_at`,
+  `expires_at` (created + 72h), `redeemed_at?`
+- Single use; redeeming revokes the user's other sessions. Issued only by the operator script.
 
 ### VERIFIER
 - `id`, `user_id` → USER, `availability_status` (`AVAILABLE` | `BUSY` | `SNOOZED` | `BANNED`)
@@ -82,6 +96,8 @@ erDiagram
   ([DEC-outcome-semantics](../decisions/DEC-outcome-semantics.md), ADR-013/052/053/054/129)
 
 ### HISTORY_EVENT
+- Identity events: `BUYER_REGISTERED`, `SESSION_ISSUED`, `SESSION_REVOKED`,
+  `SETUP_CODE_ISSUED`, `SETUP_CODE_REDEEMED` ([DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md)).
 - `id` (unique), `event_type` (past-tense fact, ADR-103), `aggregate_ref`,
   `correlation_id`, `sequence`, `actor_id`, `actor_type`, `occurred_at`
   (ADR-068/069, ADR-101, ADR-118)

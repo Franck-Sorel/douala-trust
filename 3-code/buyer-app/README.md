@@ -1,0 +1,25 @@
+# Douala Trust — Buyer App
+
+Mobile-first PWA for buyers (see `../../2-design/architecture.md`).
+Toolchain: [DEC-dev-toolchain](../../decisions/DEC-dev-toolchain.md) — Vite + React + vite-plugin-pwa, Vitest.
+
+## Prerequisites
+
+- Node 22 (`nvm use` in this directory reads `.nvmrc`)
+- The API running (default <http://localhost:3000>, see `../api/README.md`)
+
+## Commands
+
+| Command | Purpose |
+|---------|---------|
+| `npm install` | Install dependencies |
+| `npm run dev` | Dev server on <http://localhost:5173> |
+| `npm run build` / `npm run preview` | Production build (with service worker) and local preview on :4173 |
+| `npm run typecheck` | TypeScript strict type check |
+| `npm run lint` | ESLint + Prettier check (`npm run format` to fix) |
+| `npm test` | Vitest + Testing Library suite |
+
+## Configuration
+
+`VITE_API_BASE_URL` — API base URL (see `.env.example`). The app never caches API
+responses; the API is the single source of truth.
