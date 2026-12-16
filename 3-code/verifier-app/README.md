@@ -8,6 +8,7 @@ Vite + React + vite-plugin-pwa, Vitest.
 
 - Node 22 (`nvm use` in this directory reads `.nvmrc`)
 - The API running (default <http://localhost:3000>, see `../api/README.md`)
+- Full local startup and smoke test: [Phase 1 local startup runbook](../../4-deploy/runbooks/phase-1-local-startup.md)
 
 ## Commands
 

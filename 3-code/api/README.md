@@ -6,7 +6,8 @@ Toolchain: [DEC-dev-toolchain](../../decisions/DEC-dev-toolchain.md).
 ## Prerequisites
 
 - Node 22 (`nvm use` in this directory reads `.nvmrc`)
-- Local backing services: `docker compose -f ../../4-deploy/infrastructure/local/docker-compose.yml up -d`
+- Local backing services (Postgres + S3-compatible storage), then `npm run migrate:up` — see the
+  [Phase 1 local startup runbook](../../4-deploy/runbooks/phase-1-local-startup.md) (Steps 1–3)
 
 ## Commands
 
