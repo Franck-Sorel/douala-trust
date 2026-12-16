@@ -54,21 +54,27 @@ erDiagram
 
 ### OFFER
 - `id`, `request_id`, `verifier_id`, `status` (`PENDING` | `CLAIMED` | `DECLINED` | `EXPIRED`),
-  `version`, `created_at`, `claimed_at?`
+  `version`, `created_at`, `expires_at`, `claimed_at?`
+- DB-enforced: at most one `CLAIMED` offer per request; one `PENDING` offer per verifier/request.
 - First `CLAIMED` wins; others released. Expiry window 24h → `EXPIRED` (re-select).
   ([DEC-verifier-selection](../decisions/DEC-verifier-selection.md))
 
 ### VERIFICATION_REQUEST
 - `id`, `buyer_id`, `product_description`, `location` (Douala), `expected_identity[]`
-  (serial/IMEI/notes, ADR-005/041), `state`
+  (serial/IMEI/notes, ADR-005/041), `state`, `assigned_verifier_id?` → VERIFIER,
+  `requirement_set_version`, `created_at`, `updated_at`
 - Transaction state separate from inspection ([DEC-inspection-state-separation](../decisions/DEC-inspection-state-separation.md), ADR-063)
 - `version` (optimistic concurrency, ADR-138/139)
 - Pre-commit drafts are ephemeral/not persisted; a committed request is attributed to
   `buyer_id` ([DEC-deferred-buyer-identity](../decisions/DEC-deferred-buyer-identity.md))
 
 ### REQUIREMENT
-- `id`, `request_id`, `text`, `expected_result`, `test_method`, `required_evidence`,
-  `priority`, `version` ([DEC-requirements-first-class](../decisions/DEC-requirements-first-class.md), ADR-012)
+- `id`, `request_id`, `description`, `expected_result`, `test_method`, `required_evidence[]`
+  (photo|video|observation, non-empty), `priority` (high|medium|low), `version`
+  ([DEC-requirements-first-class](../decisions/DEC-requirements-first-class.md), ADR-012)
+- Keyed by (`id`, `version`): each row is one immutable version (UPDATE/DELETE rejected by a DB
+  trigger); a change appends a new version with `change_reason`. Also `set_version` (first set
+  the version belongs to), `position`, `created_by` → USER, `created_at` (who/when/why, ADR-045).
 - Each requirement row is versioned; `request.requirement_set_version` captures the frozen
   set an inspection runs against (ADR-044, ADR-128/129). Evaluations reference the exact
   requirement `version` applied ([AC-req-versioned](../../1-spec/requirements/REQ-F-requirements-first-class.md)).
@@ -98,8 +104,11 @@ erDiagram
 ### HISTORY_EVENT
 - Identity events: `BUYER_REGISTERED`, `SESSION_ISSUED`, `SESSION_REVOKED`,
   `SETUP_CODE_ISSUED`, `SETUP_CODE_REDEEMED` ([DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md)).
-- `id` (unique), `event_type` (past-tense fact, ADR-103), `aggregate_ref`,
-  `correlation_id`, `sequence`, `actor_id`, `actor_type`, `occurred_at`
+- `id` (unique), `event_type` (past-tense fact, ADR-103), `aggregate_type` + `aggregate_id`,
+  `correlation_id`, `sequence` (unique per aggregate), `actor_id`, `actor_type`
+  (buyer|verifier|platform|system), `occurred_at`, `payload` (event facts, e.g. original value and
+  reason of a correction)
+- UPDATE/DELETE rejected by a DB trigger.
   (ADR-068/069, ADR-101, ADR-118)
 - Immutable append-only history ([DEC-evidence-immutable-append-only](../decisions/DEC-evidence-immutable-append-only.md), ADR-037 — conventional DB with append-only events suffices)
 
