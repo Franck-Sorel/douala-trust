@@ -38,7 +38,7 @@
 | ID | Task | Priority | Status | Req | Dependencies | Updated | Notes |
 |----|------|----------|--------|-----|--------------|---------|-------|
 | TASK-api-scaffold | Scaffold the Node + TypeScript API with config, /health and lint/type-check/test tooling | P0 | Done | - | - | 2026-12-10 | Record framework, migration tool and test runner in api/CLAUDE.md (DEC-mvp-stack) |
-| TASK-api-db-migrations | Set up migrations and the initial Epic 1 schema | P0 | Todo | [REQ-F-requirements-first-class](../1-spec/requirements/REQ-F-requirements-first-class.md) | TASK-api-scaffold, TASK-local-dev-environment | 2026-12-10 | users, verifiers, verification_requests, requirements, offers, history_events |
+| TASK-api-db-migrations | Set up migrations and the initial Epic 1 schema | P0 | Done | [REQ-F-requirements-first-class](../1-spec/requirements/REQ-F-requirements-first-class.md) | TASK-api-scaffold, TASK-local-dev-environment | 2026-12-16 | users, verifiers, verification_requests, requirements, offers, history_events |
 | TASK-api-error-model | Implement the machine-readable error envelope and codes | P0 | Done | - | TASK-api-scaffold | 2026-12-10 |  |
 | TASK-api-transition-framework | Implement validated, atomic, versioned state transitions with HISTORY_EVENT | P0 | Todo | - | TASK-api-db-migrations, TASK-api-error-model | 2026-12-10 | DEC-state-transition-validation |
 | TASK-api-idempotency | Implement Idempotency-Key storage and replay middleware | P0 | Todo | - | TASK-api-db-migrations, TASK-api-error-model | 2026-12-10 | DEC-idempotency |
