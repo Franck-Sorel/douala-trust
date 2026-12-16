@@ -89,7 +89,7 @@
 
 | ID | Task | Priority | Status | Req | Dependencies | Updated | Notes |
 |----|------|----------|--------|-----|--------------|---------|-------|
-| TASK-phase-1-manual-testing | Create runbook and READMEs for local startup of api, buyer-app, verifier-app | P0 | Todo | - | TASK-ci-pipeline | 2026-12-10 |  |
+| TASK-phase-1-manual-testing | Create runbook and READMEs for local startup of api, buyer-app, verifier-app | P0 | Done | - | TASK-ci-pipeline | 2026-12-16 |  |
 | TASK-deploy-staging | Deploy a staging environment and record the hosting decision | P1 | Todo | - | TASK-api-claim-offer | 2026-12-10 | Hosting choice not yet recorded as DEC |
 | TASK-phase-2-manual-testing | Add runbook scenarios for request → offer → claim (api, buyer-app, verifier-app) | P1 | Todo | - | TASK-deploy-staging | 2026-12-10 |  |
 | TASK-phase-3-manual-testing | Add inspection runbook scenarios (api, buyer-app, verifier-app) | P1 | Todo | - | TASK-verifier-app-submit-results | 2026-12-10 |  |
