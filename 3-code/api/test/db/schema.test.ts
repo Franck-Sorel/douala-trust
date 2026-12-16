@@ -6,6 +6,7 @@ import { migratedTestDatabase, resetTestDatabase, TEST_DATABASE_URL } from './te
 
 const EPIC_1_TABLES = [
   'history_events',
+  'idempotency_keys',
   'offers',
   'requirements',
   'users',
@@ -106,12 +107,15 @@ afterAll(async () => {
 });
 
 describe('migrations', () => {
-  it('apply the Epic 1 schema, revert it fully, and re-apply cleanly', async () => {
+  it('apply every migration, revert them all, and re-apply cleanly', async () => {
     const applied = await migrate({ databaseUrl: TEST_DATABASE_URL, direction: 'up' });
-    expect(applied).toEqual(['1797428207438_epic-1-initial-schema']);
+    expect(applied).toEqual([
+      '1797428207438_epic-1-initial-schema',
+      '1797428942408_idempotency-keys',
+    ]);
     expect(await tableNames()).toEqual(EPIC_1_TABLES);
 
-    await migrate({ databaseUrl: TEST_DATABASE_URL, direction: 'down' });
+    await migrate({ databaseUrl: TEST_DATABASE_URL, direction: 'down', count: Infinity });
     expect(await tableNames()).toEqual([]);
 
     await migrate({ databaseUrl: TEST_DATABASE_URL, direction: 'up' });
