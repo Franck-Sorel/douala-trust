@@ -48,6 +48,18 @@ Every state-changing command goes through `applyTransition` (`src/state/transiti
 - creation facts with no transition use `appendHistoryEvent` (`src/state/history.ts`);
   `isUniqueViolation(error, constraint)` maps DB races (e.g. `offers_one_claim_per_request`).
 
+## Idempotency
+
+Critical writes (create request, send offers, claim, …) wrap their work in `runIdempotent`
+(`src/idempotency/store.ts`) with `idempotencyKeyFrom(request)` and reply via `sendIdempotent`
+(`src/idempotency/http.ts`), per DEC-idempotency:
+
+- the key is claimed in the command's own transaction (table `idempotency_keys`), so key and side
+  effects commit together; concurrent duplicates wait, then replay;
+- only 2xx results are stored (24h); a failed attempt leaves nothing, so retries re-validate state;
+- replay → original status/body + `Idempotent-Replayed: true`; key reused for another request → 422;
+- `purgeExpiredIdempotencyKeys` removes expired rows (and any session token kept for replay).
+
 ## Endpoints
 
 - `GET /health` — liveness; returns `{ status, service, time }` with server UTC time.
