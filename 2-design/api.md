@@ -18,6 +18,10 @@ backend tickets precise ("given payload → this response / this transition").
 - **Idempotency**: every critical write (create request, send offers, claim) accepts an
   optional `Idempotency-Key` header; a replay returns the original result, never a duplicate
   side effect ([DEC-idempotency](../decisions/DEC-idempotency.md), ADR-073).
+  Keys are 16–128 chars of `[A-Za-z0-9_-]` (e.g. a UUID), scoped per endpoint and caller, kept
+  24h. A replay returns the original status and body with header `Idempotent-Replayed: true`;
+  the same key with a different request → `422 VALIDATION_FAILED`. Only successful results are
+  stored, so a retry after a failure runs again with full state validation (ADR-141).
 - **Errors**: machine-readable `{ "error": "code", "message": "...", "detail?" }`.
 
 | Code | Meaning |

@@ -112,6 +112,15 @@ erDiagram
   (ADR-068/069, ADR-101, ADR-118)
 - Immutable append-only history ([DEC-evidence-immutable-append-only](../decisions/DEC-evidence-immutable-append-only.md), ADR-037 — conventional DB with append-only events suffices)
 
+### IDEMPOTENCY_KEY
+- `scope` (route + actor, or anonymous), `key` (client `Idempotency-Key`), `request_fingerprint`
+  (SHA-256 of the canonical request), `response_status` (2xx), `response_body`, `created_at`,
+  `expires_at` (created + 24h); primary key (`scope`, `key`)
+  ([DEC-idempotency](../decisions/DEC-idempotency.md)).
+- Written in the same transaction as the command it records; only successful results are kept.
+  The 24h body retention is the only place a plaintext session token may persist
+  ([DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md)).
+
 ## Time semantics (ADR-098/099/100)
 
 - Typed timestamps: `created_at`, `recorded_at`, `verified_at`, `uploaded_at`.
