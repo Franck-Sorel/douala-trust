@@ -39,3 +39,4 @@ by hosting.
 | Date | Change | Involvement |
 |------|--------|-------------|
 | 2026-12-10 | Initial decision | ai-proposed/user-approved |
+| 2026-12-16 | Supersedes DEC-mvp-tooling (pnpm workspaces + Drizzle, merged to `main` via PR #13); user chose to keep this toolchain when resolving the merge | user-decided |
