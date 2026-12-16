@@ -15,7 +15,8 @@ Orange Money) in FCFA, not cards.
 ## Rationale
 
 Mobile Money is the dominant payment rail in Cameroon. It is relevant to verifier payouts
-and buy-side settlement later (ADR-064/065), but the MVP defers automated payments.
+and buy-side settlement later (ADR-064/065), but the MVP defers automated payments. In the MVP pilot, the per-inspection fee is
+collected by hand via MoMo / Orange Money, and an operator records it (REQ-F-inspection-fee-quote).
 
 ## Verification Plan
 
@@ -24,4 +25,4 @@ access before building settlement.
 
 ## Related Artifacts
 
-- [REQ-F-review-evidence](../requirements/REQ-F-review-evidence.md)
+- [REQ-F-review-evidence](../requirements/REQ-F-review-evidence.md), [REQ-F-inspection-fee-quote](../requirements/REQ-F-inspection-fee-quote.md), [GOAL-sustainable-revenue](../goals/GOAL-sustainable-revenue.md)

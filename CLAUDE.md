@@ -34,7 +34,7 @@ evidence, results, review) still need design before those features are built.
 
 **Spec artifacts**: stakeholders, constraints, assumptions, goals, user stories, requirements
 
-**Gap analysis**: 2026-09-23 — fresh — open: none (MVP scope spec drafted; remaining
+**Gap analysis**: 2026-09-23 — stale (artifacts changed since) — open: none (MVP scope spec drafted; remaining
 requirement/user-story/status approvals pending user confirmation)
 
 **Design documents**: architecture Draft; data-model Draft; inspection-state Draft; evidence-security Draft; api Draft
