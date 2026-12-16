@@ -4,6 +4,7 @@ Maps requirements and acceptance criteria to verification not owned by a single 
 
 | Requirement | AC | Test | Kind | Added |
 |-------------|----|------|------|-------|
+| [REQ-F-requirements-first-class](../1-spec/requirements/REQ-F-requirements-first-class.md) | AC-req-structured | [phase-1-local-startup](../4-deploy/runbooks/phase-1-local-startup.md) — "S7: Buyer guest draft with structured requirements" | manual | 2026-12-16 |
 
 <!-- One row per (requirement, acceptance criterion, test) triple, grouped by requirement.
      AC: AC-kebab-name, or "-" for requirement-level verification.

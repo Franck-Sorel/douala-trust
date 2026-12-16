@@ -71,4 +71,5 @@ When a significant decision emerges, follow [CLAUDE.md — Decisions](../CLAUDE.
 
 | File | Operation | Summary |
 |------|-----------|---------|
+| [phase-1-local-startup](runbooks/phase-1-local-startup.md) | Local startup + smoke test | Start backing services, migrations, API and both PWAs locally; smoke scenarios S1–S9 |
 <!-- Add rows as runbooks are created, in the same operation as the runbook change. File column: [runbook-name](runbooks/runbook-name.md) -->
