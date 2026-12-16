@@ -62,3 +62,23 @@ docker-compose.yml (postgres:16, minio, one-shot minio-init), minio-init.sh (ide
 ### 2026-12-10 — [WRITE] .gitignore
 
 Enabled node_modules/ and dist/; added coverage/ and dev-dist/.
+
+### 2026-12-16 — [NOTE] Docker access granted
+
+User added `favvie` to the `docker` group; the current session reaches the daemon via `sg docker`.
+
+### 2026-12-16 — [DEVIATION] MinIO replaced by SeaweedFS
+
+`minio/minio` and `minio/mc` can no longer be pulled (Docker Hub: repository denied; quay.io: unauthorized) — MinIO stopped publishing community images. Replaced with SeaweedFS (`chrislusf/seaweedfs`, pinned by digest), single-node `weed server -s3`. No decision names MinIO; DEC-evidence-storage-separated and DEC-evidence-access-control only require S3-compatible private storage. Privacy: the S3 config declares only a signed dev identity (no `anonymous` identity), so unsigned access is denied. Env vars renamed `MINIO_*` → `S3_ACCESS_KEY`/`S3_SECRET_KEY`/`S3_PORT` (host port 9000 kept). Files: docker-compose.yml, seaweedfs-start.sh, seaweedfs-init.sh (replaces minio-init.sh), .env.example.
+
+### 2026-12-16 — [TEST] Local stack verified
+
+`docker compose up -d --wait postgres seaweedfs` → both healthy; `seaweedfs-init` created `douala-evidence`, second run reported "already exists" (idempotent). Postgres: `douala_trust` and `douala_trust_test` present. S3 via AWS CLI (endpoint localhost:9000): signed upload/list/delete succeed; unsigned list/get/put → 403 AccessDenied; wrong secret → SignatureDoesNotMatch. (curl `--aws-sigv4` signatures are rejected by SeaweedFS — use a real S3 SDK/CLI.) No automated tests: infrastructure-only task, no linked requirements.
+
+### 2026-12-16 — [WRITE] 4-deploy/infrastructure/README.md
+
+Added "Local backing services" usage section.
+
+### 2026-12-16 — [DONE] Task completed
+
+Status → Done; Current State task progress 7/45.

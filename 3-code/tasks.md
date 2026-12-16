@@ -30,7 +30,7 @@
 
 | ID | Task | Priority | Status | Req | Dependencies | Updated | Notes |
 |----|------|----------|--------|-----|--------------|---------|-------|
-| TASK-local-dev-environment | Provide Docker Compose for local Postgres and S3-compatible storage (MinIO) | P0 | In Progress | - | - | 2026-12-10 | Lives in 4-deploy/infrastructure/local |
+| TASK-local-dev-environment | Provide Docker Compose for local Postgres and S3-compatible storage (SeaweedFS) | P0 | Done | - | - | 2026-12-16 | Lives in 4-deploy/infrastructure/local |
 | TASK-ci-pipeline | Add CI running lint, type-check and tests for each component | P0 | Done | - | TASK-api-scaffold, TASK-buyer-app-scaffold, TASK-verifier-app-scaffold | 2026-12-10 |  |
 
 ### API

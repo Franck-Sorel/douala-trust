@@ -26,7 +26,7 @@ It also records the toolchain and the MVP login design, so Phase 2 (request → 
 | `3-code/buyer-app` | Vite + React PWA on port 5173. Typed API client, health badge, installable manifest and service worker that never caches API responses. |
 | `3-code/verifier-app` | Same shell, mobile-first, on port 5174, portrait manifest, larger touch targets. |
 | `.github/workflows/ci.yml` | Per-component job: install, type-check, lint, test, build on Node 22, with a Postgres service for later DB tests. |
-| `4-deploy/infrastructure/local` | Docker Compose for Postgres 16 and MinIO with a private evidence bucket and a separate test database. |
+| `4-deploy/infrastructure/local` | Docker Compose for Postgres 16 and SeaweedFS (S3-compatible) with a private evidence bucket and a separate test database. |
 | `3-code/implementation-log` | One log per task worked on. |
 
 ## How it was tested
@@ -43,7 +43,7 @@ To try it: run `nvm use && npm install && npm run dev` in each of the three fold
 
 ## Known gaps and follow-ups
 
-- **Local services not yet started.** The Docker Compose file has not been run, because the dev user has no Docker socket access. Until it does, `TASK-local-dev-environment` stays In Progress, and migrations, state transitions, idempotency and the Phase 1 runbook are blocked.
+- **Local services running.** The Compose stack (Postgres 16 + SeaweedFS) is verified locally: dev and test databases present, evidence bucket private (unsigned access → 403). MinIO was swapped for SeaweedFS because its community images are no longer published. Migrations, state transitions and idempotency are unblocked.
 - **No product screens yet.** Both apps are shells with a connection badge; request, offer and claim screens arrive in Phase 2.
 - **API design still incomplete for later phases.** Inspection, identity check, evidence, results, evidence package and buyer decision endpoints need design before Phases 3–4.
 - **`ai-write-code.yml` uses pnpm and Node 26**, while `DEC-dev-toolchain` fixes npm and Node 22. Not changed here.
