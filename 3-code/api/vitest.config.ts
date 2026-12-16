@@ -4,5 +4,7 @@ export default defineConfig({
   test: {
     include: ['test/**/*.test.ts'],
     environment: 'node',
+    // DB integration test files share the one test database, so files run one at a time.
+    fileParallelism: false,
   },
 });

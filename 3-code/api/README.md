@@ -34,6 +34,20 @@ Schema lives in SQL migrations under `migrations/` (node-pg-migrate, table `pgmi
 `requirements` and `history_events` are append-only: a database trigger rejects UPDATE/DELETE,
 so a requirement change is a new `(id, version)` row with a `change_reason`.
 
+## State transitions
+
+Every state-changing command goes through `applyTransition` (`src/state/transition.ts`) inside
+`withTransaction` (`src/db/transaction.ts`), per DEC-state-transition-validation:
+
+- machines (allowed `from` states, `to` state, past-tense event per command) live in
+  `src/state/machines.ts`: verification request, verifier availability, offer;
+- an invalid command → `INVALID_STATE_TRANSITION`; a stale `expectedVersion` or lost update →
+  `CONFLICT`; unknown id → `NOT_FOUND`;
+- the row is locked, re-validated, updated with `version = version + 1`, and a `history_events`
+  row (next per-aggregate `sequence`) is written in the same transaction;
+- creation facts with no transition use `appendHistoryEvent` (`src/state/history.ts`);
+  `isUniqueViolation(error, constraint)` maps DB races (e.g. `offers_one_claim_per_request`).
+
 ## Endpoints
 
 - `GET /health` — liveness; returns `{ status, service, time }` with server UTC time.
