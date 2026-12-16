@@ -17,12 +17,22 @@ Toolchain: [DEC-dev-toolchain](../../decisions/DEC-dev-toolchain.md).
 | `npm run build` / `npm start` | Compile to `dist/` and run the compiled server |
 | `npm run typecheck` | TypeScript strict type check |
 | `npm run lint` | ESLint + Prettier check (`npm run format` to fix) |
-| `npm test` | Vitest test suite |
+| `npm test` | Vitest test suite (DB integration tests need the local stack running) |
+| `npm run migrate:up` / `migrate:down` | Apply all pending / revert the last migration on `DATABASE_URL` (optional count: `-- 2`) |
+| `npm run migrate:create -- <name>` | New SQL migration in `migrations/` (never edit an applied one) |
 
 ## Configuration
 
 Environment variables (see `.env.example`): `PORT`, `HOST`, `LOG_LEVEL`, `CORS_ORIGINS`
-(comma-separated app origins), `NODE_ENV`.
+(comma-separated app origins), `NODE_ENV`, `DATABASE_URL` (defaults to the local dev database).
+Integration tests use `TEST_DATABASE_URL` (default: local `douala_trust_test`); they wipe and
+re-migrate it, and refuse any database whose name does not end in `_test`.
+
+## Database
+
+Schema lives in SQL migrations under `migrations/` (node-pg-migrate, table `pgmigrations`).
+`requirements` and `history_events` are append-only: a database trigger rejects UPDATE/DELETE,
+so a requirement change is a new `(id, version)` row with a `change_reason`.
 
 ## Endpoints
 
