@@ -1,6 +1,6 @@
 # DEC-mvp-tooling: Scaffolding Toolchain for MVP (Framework, ORM/Migrations, Tests, Workspace, CI)
 
-**Status**: Active
+**Status**: Superseded by [DEC-dev-toolchain](DEC-dev-toolchain.md)
 
 **Category**: Convention
 

@@ -1,0 +1,60 @@
+# Local backing services for development and API integration tests.
+# Postgres = authoritative state (DEC-authoritative-single-source).
+# SeaweedFS = S3-compatible private object storage standing in for Cloudflare R2/S3
+# (DEC-evidence-storage-separated). The evidence bucket is private: the S3 gateway has no
+# anonymous identity, so every request must be signed (DEC-evidence-access-control).
+# MinIO was the first choice but its community images are no longer published (Docker Hub, quay.io).
+name: douala-trust-local
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-douala}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-douala_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-douala_trust}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  seaweedfs:
+    # Pinned by digest for reproducibility (image published 2026-12-15).
+    image: chrislusf/seaweedfs@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-douala}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-douala_dev_secret}
+    entrypoint: ["/bin/sh", "/seaweedfs-start.sh"]
+    ports:
+      - "${S3_PORT:-9000}:8333"
+    volumes:
+      - seaweedfs-data:/data
+      - ./seaweedfs-start.sh:/seaweedfs-start.sh:ro
+    healthcheck:
+      # Unsigned requests are rejected (403), but any HTTP answer means the S3 gateway is up.
+      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://127.0.0.1:8333/ 2>&1 | grep -q 'HTTP/'"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # One-shot job: creates the private evidence bucket.
+  seaweedfs-init:
+    image: chrislusf/seaweedfs@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    environment:
+      EVIDENCE_BUCKET: ${EVIDENCE_BUCKET:-douala-evidence}
+    volumes:
+      - ./seaweedfs-init.sh:/seaweedfs-init.sh:ro
+    entrypoint: ["/bin/sh", "/seaweedfs-init.sh"]
+
+volumes:
+  postgres-data:
+  seaweedfs-data:

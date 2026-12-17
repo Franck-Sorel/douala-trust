@@ -11,14 +11,20 @@ This phase contains the **implementation**. Focus on clean, tested, maintainable
 ### API
 
 - **Directory**: [`api/`](api/)
-- **Technology**: Node.js + TypeScript (strict), Fastify, Drizzle + drizzle-kit (PostgreSQL), Vitest
-- **Responsibility**: Single backend — request create/commit, verifier discovery/shortlist/claim, state-transition validation, idempotency, evidence access control
+- **Technology**: Node.js (LTS) + TypeScript (strict), PostgreSQL (authoritative state), S3-compatible object storage (Cloudflare R2/S3)
+- **Responsibility**: Single backend: request/offer/claim lifecycle, state-transition validation, idempotency, authorization, evidence upload/download via object storage, history events
 
 ### Buyer App
 
 - **Directory**: [`buyer-app/`](buyer-app/)
-- **Technology**: Node.js + TypeScript (strict), Vite, Vitest
-- **Responsibility**: Mobile-first PWA for the buyer — create request + requirements, review evidence, record decision
+- **Technology**: TypeScript (strict) mobile-first PWA
+- **Responsibility**: Buyer PWA: draft and commit a verification request with structured requirements, shortlist verifiers, track requests, review the evidence package, record a decision
+
+### Verifier App
+
+- **Directory**: [`verifier-app/`](verifier-app/)
+- **Technology**: TypeScript (strict) mobile-first PWA
+- **Responsibility**: Verifier mobile-first PWA: receive and claim offers, guided inspection, product identity confirmation, evidence capture, per-requirement results
 
 ---
 

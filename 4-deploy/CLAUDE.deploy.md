@@ -21,7 +21,8 @@ There is no dedicated deploy skill: planned deploy work (IaC tasks, runbook task
 | File | Title | Trigger |
 |------|-------|---------|
 | [DEC-mvp-stack](../decisions/DEC-mvp-stack.md) | MVP backend and apps use Node + TypeScript | Choosing runtimes/hosting tier |
-| [DEC-mvp-tooling](../decisions/DEC-mvp-tooling.md) | Scaffolding toolchain: Fastify, Drizzle, Vitest, pnpm workspaces, CI | CI for the repo; runtimes for Node services |
+| [DEC-dev-toolchain](../decisions/DEC-dev-toolchain.md) | Node 22 + Fastify API, Vite/React PWAs, Vitest | CI/hosting runtimes and builds |
+| [DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md) | Opaque bearer sessions; buyers at commit, verifiers via setup codes | Running the operator script; secrets in logs |
 <!-- Add rows as decisions are recorded. File column: [DEC-kebab-name](../decisions/DEC-kebab-name.md) -->
 
 ---
@@ -70,4 +71,5 @@ When a significant decision emerges, follow [CLAUDE.md — Decisions](../CLAUDE.
 
 | File | Operation | Summary |
 |------|-----------|---------|
+| [phase-1-local-startup](runbooks/phase-1-local-startup.md) | Local startup + smoke test | Start backing services, migrations, API and both PWAs locally; smoke scenarios S1–S9 |
 <!-- Add rows as runbooks are created, in the same operation as the runbook change. File column: [runbook-name](runbooks/runbook-name.md) -->

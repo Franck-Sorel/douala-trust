@@ -26,7 +26,8 @@ source.
 | [DEC-mvp-stack](DEC-mvp-stack.md) | MVP backend and apps use Node + TypeScript | design analysis (stack) |
 | [DEC-verifier-selection](DEC-verifier-selection.md) | Buyer selects verifiers; first responder claims | ADR-003, 004, 017, 063, 073, 135, 139, 141 |
 | [DEC-deferred-buyer-identity](DEC-deferred-buyer-identity.md) | Guest drafting; identity captured at request step | design analysis; ADR-063 |
-| [DEC-mvp-tooling](DEC-mvp-tooling.md) | Scaffolding toolchain: Fastify, Drizzle, Vitest, pnpm workspaces, CI | design analysis (DEC-mvp-stack) |
+| [DEC-dev-toolchain](DEC-dev-toolchain.md) | Node 22 + Fastify API, Vite/React PWAs, Vitest | design analysis (toolchain) |
+| [DEC-mvp-session-auth](DEC-mvp-session-auth.md) | Opaque bearer sessions; buyers at commit, verifiers via setup codes | ADR-031, 032; design analysis (MVP identity) |
 
 ## How decisions are used
 
@@ -37,7 +38,7 @@ source.
 
 ## Relationship to the ADR register
 
-The 141 ADRs in `docs/adr/` are the complete, deduplicated source. The 17 DEC records above
+The 141 ADRs in `docs/adr/` are the complete, deduplicated source. The 16 DEC records above
 are the subset that actively **constrains the MVP** (its invariants and operational
 safeguards). Post-MVP decisions (projections, outbox, dead-letter, AI, dispute engine,
 custody network, complex concurrency) are documented in the register and reappear as DEC

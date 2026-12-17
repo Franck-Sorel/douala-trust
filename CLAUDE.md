@@ -26,29 +26,26 @@ This repository uses a structured, AI-first development lifecycle. All project k
 
 **Phase**: Code
 
-**Summary**: MVP design in progress, grounded in the ADR decision set. The full ADR register
-(ADR-001..141) is the source in `docs/adr/`; active `DEC-*` records in `decisions/` map to
-it. Specification artifacts (stakeholders, MVP constraints/assumptions/goals/requirements)
-are drafted. MVP = one complete verification transaction for a Yaoundé buyer ↔ Douala
-product. Hosting/stack: managed cloud API + Postgres + object-storage evidence, mobile-first
-PWA for verifier evidence capture (deferred live video, payments and disputes are out of
-MVP scope). Code phase entered via the issue #5 scaffold PR: component directories (`api`,
-`buyer-app`) created and the Node+TS toolchain recorded (DEC-mvp-tooling).
+**Summary**: Design → Code gate crossed 2026-12-10 (user accepted remaining completeness issues). Components
+identified: api (Node + TypeScript, Postgres, object storage), buyer-app and verifier-app
+(TypeScript PWAs). MVP = one verification transaction for a Yaoundé buyer ↔ Douala product;
+implementation plan created. MVP sessions designed (DEC-mvp-session-auth). API endpoints beyond Epic 1 (inspection,
+evidence, results, review) still need design before those features are built.
 
 **Spec artifacts**: stakeholders, constraints, assumptions, goals, user stories, requirements
 
-**Gap analysis**: 2026-09-23 — fresh — open: none (MVP scope spec drafted; remaining
+**Gap analysis**: 2026-09-23 — stale (artifacts changed since) — open: none (MVP scope spec drafted; remaining
 requirement/user-story/status approvals pending user confirmation)
 
 **Design documents**: architecture Draft; data-model Draft; inspection-state Draft; evidence-security Draft; api Draft
 
-**Completeness assessment**: 2026-09-23 — passed: user accepted to proceed (Completeness assessment remained stale; no Critical findings — Design→Code gate advanced via the issue #5 scaffold PR)
+**Completeness assessment**: 2026-12-10 — passed: user accepted remaining issues (5 Important, 5 Minor)
 
-**Components**: api, buyer-app
+**Components**: api, buyer-app, verifier-app
 
-**Implementation plan**: created 2026-10-02 — 1 phase, 3 tasks
+**Implementation plan**: created 2026-12-10 — 5 phases, 45 tasks
 
-**Task progress**: 3/3 tasks done — Phase 1 (Repo Scaffold) complete
+**Task progress**: 11/45 tasks done — currently in Phase 2 (Request & Verifier Assignment (Epic 1))
 
 ---
 

@@ -105,6 +105,7 @@ When an artifact (goal, user story, requirement) is no longer relevant:
 | File | Stakeholder | Priority | Status | Summary |
 |------|-------------|----------|--------|---------|
 | [GOAL-mvp-trust-transaction](goals/GOAL-mvp-trust-transaction.md) | STK-platform, STK-buyer | Must-have | Draft | Prove a remote (Yaoundé) buyer acts on a Douala verifier's evidence |
+| [GOAL-sustainable-revenue](goals/GOAL-sustainable-revenue.md) | STK-platform, STK-buyer, STK-verifier | Should-have | Draft | Per-inspection fee (manual MoMo in pilot); later revenue streams listed |
 
 ---
 
@@ -115,6 +116,8 @@ When an artifact (goal, user story, requirement) is no longer relevant:
 | [US-request-verification](user-stories/US-request-verification.md) | buyer | GOAL-mvp-trust-transaction | Must-have | Draft | Buyer creates a Douala verification request with requirements |
 | [US-perform-inspection](user-stories/US-perform-inspection.md) | verifier | GOAL-mvp-trust-transaction | Must-have | Draft | Verifier inspects, confirms identity, captures evidence |
 | [US-review-evidence](user-stories/US-review-evidence.md) | buyer | GOAL-mvp-trust-transaction | Must-have | Draft | Buyer reviews the evidence package and decides |
+| [US-see-fee-and-turnaround](user-stories/US-see-fee-and-turnaround.md) | buyer | GOAL-sustainable-revenue | Should-have | Draft | Buyer sees fee and promised evidence deadline |
+| [US-whatsapp-updates](user-stories/US-whatsapp-updates.md) | buyer, verifier | GOAL-sustainable-revenue | Should-have | Draft | Key status updates delivered via WhatsApp |
 
 ---
 
@@ -130,6 +133,9 @@ When an artifact (goal, user story, requirement) is no longer relevant:
 | [REQ-F-review-evidence](requirements/REQ-F-review-evidence.md) | Functional | US-review-evidence | Must-have | Approved | Buyer reviews package and records a separate decision |
 | [REQ-SEC-evidence-access](requirements/REQ-SEC-evidence-access.md) | Security | US-review-evidence | Must-have | Draft | Role-based, least-privilege, no public URLs |
 | [REQ-USA-mobile-verifier](requirements/REQ-USA-mobile-verifier.md) | Usability | US-perform-inspection | Should-have | Draft | Guided, low-friction mobile verifier workflow |
+| [REQ-F-inspection-fee-quote](requirements/REQ-F-inspection-fee-quote.md) | Functional | US-see-fee-and-turnaround | Should-have | Draft | Category-tiered FCFA fee, 70% verifier share, manual MoMo payment marking |
+| [REQ-F-turnaround-promise](requirements/REQ-F-turnaround-promise.md) | Functional | US-see-fee-and-turnaround | Should-have | Draft | Evidence promised within 24h of claim; overdue flag |
+| [REQ-F-whatsapp-notifications](requirements/REQ-F-whatsapp-notifications.md) | Functional | US-whatsapp-updates | Should-have | Draft | wa.me click-to-chat notifications at action-needed transitions |
 
 ---
 
@@ -140,6 +146,8 @@ When an artifact (goal, user story, requirement) is no longer relevant:
 | [ASM-yaounde-douala-market](assumptions/ASM-yaounde-douala-market.md) | Business | Unverified | High | First market is domestic Yaoundé buyers of Douala products |
 | [ASM-cameroon-mobile-android](assumptions/ASM-cameroon-mobile-android.md) | Environment | Unverified | Medium | Users on Cameroonian mobile data and Android |
 | [ASM-mobile-money](assumptions/ASM-mobile-money.md) | Business | Unverified | Medium | Value settlement later via Mobile Money (FCFA) |
+| [ASM-buyers-pay-per-inspection](assumptions/ASM-buyers-pay-per-inspection.md) | Business | Unverified | High | Buyers pay 3,000–10,000 FCFA; verifiers accept ~70% |
+| [ASM-whatsapp-primary-channel](assumptions/ASM-whatsapp-primary-channel.md) | User | Unverified | Medium | Users act on WhatsApp updates faster than other channels |
 
 ---
 

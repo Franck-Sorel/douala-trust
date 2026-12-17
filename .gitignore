@@ -28,8 +28,10 @@ __pycache__/
 # Test
 .pytest_cache/
 
-# Build outputs
+# Build outputs (uncomment what applies to your stack)
 node_modules/
 dist/
 # target/
 # build/
+coverage/
+dev-dist/

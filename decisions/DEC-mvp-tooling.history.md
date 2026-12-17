@@ -51,3 +51,4 @@ user ("change the best path yourself for this time").
 |------|--------|-------------|
 | 2026-10-02 | Initial decision | ai-proposed/user-approved |
 | 2026-10-06 | Workspace layout wording corrected to match the implementation: `pnpm-workspace.yaml` with explicit `3-code/api` + `3-code/buyer-app` entries instead of a root `package.json` `workspaces` field | ai-proposed/auto-accepted |
+| 2026-12-16 | Superseded by DEC-dev-toolchain when merging `main` (PR #13) into `phase-1-scaffolding`: the project keeps npm per component, Node 22 and `pg` + node-pg-migrate SQL migrations; the pnpm-workspace + Drizzle scaffold was removed | user-decided |

@@ -48,6 +48,7 @@ Keep each document focused on a single concern and reasonably small — document
 | [DEC-mvp-stack](../decisions/DEC-mvp-stack.md) | MVP backend and apps use Node + TypeScript | Choosing components/tech |
 | [DEC-verifier-selection](../decisions/DEC-verifier-selection.md) | Buyer selects verifiers; first responder claims | Assignment/data model/API |
 | [DEC-deferred-buyer-identity](../decisions/DEC-deferred-buyer-identity.md) | Guest drafting; identity at request step | Request lifecycle/identity |
+| [DEC-mvp-session-auth](../decisions/DEC-mvp-session-auth.md) | Opaque bearer sessions; buyers at commit, verifiers via setup codes | Endpoint auth rules, identity entities |
 ---
 
 ## Linking to Other Phases

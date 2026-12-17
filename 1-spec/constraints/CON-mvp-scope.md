@@ -14,7 +14,9 @@ miniature of the full platform. The following are out of MVP scope for the first
 (mapped from the ADR register + design analysis): automated payments / funds release,
 dispute-resolution engine, custody & logistics network, expert-escalation marketplace,
 AI-generated observations, asynchronous projections / outbox / dead-letter infrastructure,
-and complex distributed concurrency.
+and complex distributed concurrency. Also deferred (2026-12-16): live video inspection,
+escrow / payment holding, "check + deliver" purchasing and shipping, verified-seller badges,
+and automated WhatsApp sending through the Cloud API.
 
 ## Rationale
 
@@ -34,4 +36,4 @@ post-MVP.
 
 ## Related Artifacts
 
-- Derived requirements: [REQ-F-create-verification-request](../requirements/REQ-F-create-verification-request.md), [REQ-F-review-evidence](../requirements/REQ-F-review-evidence.md)
+- Derived requirements: [REQ-F-create-verification-request](../requirements/REQ-F-create-verification-request.md), [REQ-F-review-evidence](../requirements/REQ-F-review-evidence.md), [REQ-F-inspection-fee-quote](../requirements/REQ-F-inspection-fee-quote.md)
